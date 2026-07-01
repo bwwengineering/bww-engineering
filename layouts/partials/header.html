@@ -1,0 +1,70 @@
+<header class="sticky top-0 z-50 bg-bww-gray-light shadow-md">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-end">
+        <a href="{{ "" | relLangURL }}" class="flex flex-col items-start space-y-1 group">
+            <img src="{{ "assets/images/newlogo2012001T.png" | relURL }}" alt="BWW Engineering Logo"
+                class="h-9 group-hover:opacity-80 transition-opacity">
+        </a>
+        <nav class="hidden md:flex items-end space-x-6" aria-label="Main Navigation">
+            {{- $currentPage := .RelPermalink }}
+            {{- range site.Menus.main }}
+            {{- $isActive := or (eq $currentPage .URL) (and (ne .Identifier "home") (hasPrefix $currentPage .URL)) }}
+            <a href="{{ .URL | relLangURL }}"
+                class="{{ if $isActive }}font-semibold text-accent{{ else }}font-normal text-secondary{{ end }} hover:text-blue-700 transition text-base font-sans">
+                {{ .Name }}
+            </a>
+            {{- end }}
+            <span class="flex items-center ml-2">
+                <svg class="w-6 h-6 select-none text-gray-400" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <clipPath id="globe-clip"><circle cx="12" cy="12" r="11" /></clipPath>
+                        <radialGradient id="globe-shading" cx="30%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.5" />
+                            <stop offset="40%" stop-color="#000000" stop-opacity="0" />
+                            <stop offset="80%" stop-color="#000000" stop-opacity="0.4" />
+                            <stop offset="100%" stop-color="#000000" stop-opacity="0.8" />
+                        </radialGradient>
+                        <g id="world-map">
+                            <polygon points="14,2 17,2 16,4" fill="#fef9c3" />
+                            <polygon points="4,6 8,3 13,4 15,7 13,11 10,10 11,13 8,12 7,9 4,8" fill="#fef9c3" />
+                            <polygon points="8,12 11,13 13,15 15,16 14,19 12,21 10,20 9,16" fill="#fef9c3" />
+                            <polygon points="21,7 24,5 29,4 37,4 42,5 44,8 40,11 34,12 30,9 25,10 23,8" fill="#fef9c3" />
+                            <polygon points="23,9 27,9 31,11 31,14 28,18 26,18 24,13 22,11" fill="#fef9c3" />
+                            <polygon points="38,15 42,14 44,16 42,18 38,17" fill="#fef9c3" />
+                            <polygon points="2,22 44,22 42,21 4,21" fill="#f8fafc" />
+                        </g>
+                    </defs>
+                    <circle cx="12" cy="12" r="11" fill="#0284c7" />
+                    <g clip-path="url(#globe-clip)">
+                        <g class="globe-map-anim">
+                            <use href="#world-map" x="0" />
+                            <use href="#world-map" x="44" />
+                        </g>
+                    </g>
+                    <circle cx="12" cy="12" r="11" fill="url(#globe-shading)" pointer-events="none" />
+                </svg>
+                <select class="ml-2 border border-gray-300 rounded px-2 py-1 text-base focus:outline-none focus:ring-2 focus:ring-blue-200 text-gray-400" aria-label="Language">
+                    <option value="en">EN</option>
+                    <option value="zh">中文</option>
+                </select>
+            </span>
+        </nav>
+        <button id="mobile-menu-button" class="md:hidden focus:outline-none" aria-label="Toggle mobile menu"
+            aria-expanded="false" aria-controls="mobile-menu-content">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-400" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </div>
+    <div id="mobile-menu-content" class="hidden md:hidden bg-white shadow-lg">
+        <nav class="flex flex-col p-4 space-y-3" aria-label="Mobile Navigation">
+            {{- range site.Menus.main }}
+            {{- $isActive := or (eq $currentPage .URL) (and (ne .Identifier "home") (hasPrefix $currentPage .URL)) }}
+            <a href="{{ .URL | relLangURL }}"
+                class="py-2 {{ if $isActive }}font-semibold text-accent{{ else }}text-secondary{{ end }} hover:text-blue-700 font-sans">
+                {{ .Name }}
+            </a>
+            {{- end }}
+        </nav>
+    </div>
+</header>

@@ -1,0 +1,11 @@
+{{- $icon := .Get "icon" | default "⚡" }}
+{{- $title := .Get "title" }}
+{{- $color := .Get "color" | default "accent" }}
+{{- $borderColor := .Get "border" | default "#e87722" }}
+<div style="display:flex; gap:1rem; align-items:flex-start; background:#fff8f3; border-left:4px solid {{ $borderColor }}; border-radius:0.5rem; padding:1.25rem 1.5rem;">
+    <span style="font-size:1.75rem; line-height:1;">{{ $icon }}</span>
+    <div>
+        {{ with $title }}<p style="font-weight:700; color:{{ $borderColor }}; margin:0 0 0.35rem;">{{ . }}</p>{{ end }}
+        <p style="color:#4b5563; line-height:1.7; margin:0;">{{ .Inner }}</p>
+    </div>
+</div>

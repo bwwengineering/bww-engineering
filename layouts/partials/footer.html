@@ -1,0 +1,77 @@
+<footer class="bg-bww-gray-light text-gray-800 py-10">
+    <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row justify-between">
+            <div class="mb-6 md:mb-0 md:w-2/5 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-2xl mb-3 text-secondary">
+                        <span class="font-sans font-semibold text-accent">{{ site.Params.brand }}</span>
+                        <span class="font-sans font-light"> {{ site.Params.tagline }}</span>
+                    </h3>
+                    <p class="mb-4 text-secondary">Pioneering food process engineering for a sustainable future.</p>
+                </div>
+                <div class="flex space-x-8 mt-auto pt-4">
+                    <a href="{{ site.Params.youtube }}" target="_blank" rel="noopener noreferrer"
+                        class="text-secondary hover:text-[#cc0000] transition-colors" aria-label="YouTube">
+                        <i class="fab fa-youtube fa-2x"></i>
+                    </a>
+                    <a href="{{ site.Params.facebook }}" target="_blank" rel="noopener noreferrer"
+                        class="text-secondary hover:text-[#135dbf] transition-colors" aria-label="Facebook">
+                        <i class="fab fa-facebook-f fa-2x"></i>
+                    </a>
+                    <a href="{{ "contact/" | relLangURL }}" target="_blank" rel="noopener noreferrer"
+                        class="text-secondary hover:text-[#1ebe57] transition-colors" aria-label="WhatsApp">
+                        <i class="fab fa-whatsapp fa-2x"></i>
+                    </a>
+                    <a href="{{ "contact/" | relLangURL }}" target="_blank" rel="noopener noreferrer"
+                        class="text-secondary hover:text-[#06a350] transition-colors" aria-label="WeChat">
+                        <i class="fab fa-weixin fa-2x"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-8 md:w-3/5 md:pl-8">
+                <!-- Solutions -->
+                <div>
+                    <h4 class="font-semibold mb-3"><a href="{{ "solutions/" | relLangURL }}"
+                        class="hover:text-gray-700 transition-colors text-secondary">Solutions</a></h4>
+                    <ul class="space-y-2">
+                        <li><a href="{{ "solutions/solution-cassava/" | relLangURL }}" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">Cassava Processing</a></li>
+                        <li><a href="{{ "solutions/solution-potato/" | relLangURL }}" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">Potato Processing</a></li>
+                        <li><a href="{{ "solutions/solution-sweet-potato/" | relLangURL }}" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">Sweet Potato Processing</a></li>
+                        <li><a href="{{ "solutions/solution-eco/" | relLangURL }}" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">Eco Systems</a></li>
+                        <li><a href="{{ "solutions/solution-upgrade/" | relLangURL }}" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">Factory Upgrade</a></li>
+                        <li><a href="{{ "solutions/solution-spare-parts/" | relLangURL }}" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">Spare Parts</a></li>
+                    </ul>
+                </div>
+                <!-- Products -->
+                <div>
+                    <h4 class="font-semibold mb-3"><a href="{{ "products/" | relLangURL }}"
+                        class="hover:text-gray-700 transition-colors text-secondary">Products</a></h4>
+                    <ul class="space-y-2">
+                        <li><a href="{{ "products/rasper/" | relLangURL }}" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">Rasper</a></li>
+                        <li><a href="{{ "products/multicyclone/" | relLangURL }}" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">Multicyclone</a></li>
+                        <li><a href="{{ "products/centrifugal-sieve/" | relLangURL }}" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">Centrifugal Sieves</a></li>
+                        <li><a href="{{ "products/vacuum-filter/" | relLangURL }}" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">Vacuum Filter</a></li>
+                        <li><a href="{{ "products/flash-dryer/" | relLangURL }}" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">Flash Dryer</a></li>
+                        <li><a href="{{ "products/pressure-belt/" | relLangURL }}" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">Pressure Belt</a></li>
+                    </ul>
+                </div>
+                <!-- Company -->
+                <div>
+                    <h4 class="font-semibold mb-3 text-secondary">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="{{ "company/aboutus/" | relLangURL }}" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">About Us</a></li>
+                        <li><a href="{{ "news/" | relLangURL }}" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">News</a></li>
+                        <li><a href="{{ "company/cooperation/" | relLangURL }}" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">Cooperation</a></li>
+                        <li><a href="{{ "company/jobposition/" | relLangURL }}" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">Job Position</a></li>
+                        <li><a href="{{ "company/ptc/" | relLangURL }}#privacy" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">Privacy Policy</a></li>
+                        <li><a href="{{ "company/ptc/" | relLangURL }}#terms" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">Terms of Service</a></li>
+                        <li><a href="{{ "company/ptc/" | relLangURL }}#cookies" class="text-gray-700 hover:text-gray-900 transition-colors font-sans">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="mt-10 pt-6 border-t border-gray-400 text-center text-gray-600 text-sm">
+            &copy; <span id="current-year"></span> {{ site.Params.brand }} {{ site.Params.tagline }}. All rights reserved.
+        </div>
+    </div>
+</footer>

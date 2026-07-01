@@ -1,0 +1,27 @@
+{{ define "main" }}
+<div class="flex justify-end items-center gap-2 px-4 pt-6">
+    <a href="{{ "news/" | relLangURL }}" class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-gradient-to-b from-gray-100 to-gray-300 text-gray-500 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_2px_4px_rgba(0,0,0,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:from-orange-50 hover:to-orange-100 hover:text-bww-orange hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_3px_7px_rgba(255,102,0,0.35)]" aria-label="Back to news" title="Back to news">
+            <i class="fa-solid fa-arrow-rotate-left text-sm drop-shadow-sm" aria-hidden="true"></i>
+        </a>
+</div>
+<section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto text-center mb-10">
+            <span class="text-sm text-accent font-semibold uppercase tracking-wider">{{ .Params.category }} | {{ .Date.Format "January 2, 2006" }}</span>
+            <h1 class="text-3xl md:text-4xl font-bold mt-4 mb-4 text-bww-gray">{{ .Title }}</h1>
+            <p class="text-lg text-gray-600 leading-relaxed">{{ .Description }}</p>
+        </div>
+        {{ if .Params.image }}
+        <div class="flex justify-center mb-10">
+            <img src="{{ .Params.image }}" alt="{{ .Title }}"
+                class="rounded-lg shadow-md w-full max-w-5xl h-auto object-cover" style="max-height: 460px;">
+        </div>
+        {{ end }}
+        <article class="max-w-4xl mx-auto bg-white rounded-lg shadow p-6 md:p-8">
+            <div class="text-base text-gray-700 font-light space-y-5 leading-relaxed">
+                {{ .Content }}
+            </div>
+        </article>
+    </div>
+</section>
+{{ end }}

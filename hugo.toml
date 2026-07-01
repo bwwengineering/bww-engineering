@@ -1,0 +1,57 @@
+baseURL = "https://bww-engineering.com/"
+title = "BWW Engineering"
+locale = "en"
+
+# Clean URLs instead of .html extensions
+uglyURLs = false
+
+# Disable unnecessary types
+disableKinds = ['taxonomy', 'term', 'RSS']
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[[menus.main]]
+  identifier = "home"
+  name = "Home"
+  url = "/"
+  weight = 1
+[[menus.main]]
+  identifier = "solutions"
+  name = "Solutions"
+  url = "/solutions/"
+  weight = 2
+[[menus.main]]
+  identifier = "products"
+  name = "Products"
+  url = "/products/"
+  weight = 3
+[[menus.main]]
+  identifier = "projects"
+  name = "Projects"
+  url = "/projects/"
+  weight = 4
+[[menus.main]]
+  identifier = "news"
+  name = "News"
+  url = "/news/"
+  weight = 5
+[[menus.main]]
+  identifier = "contact"
+  name = "Contact Us"
+  url = "/contact/"
+  weight = 6
+
+[params]
+  brand = "BWW"
+  tagline = "ENGINEERING"
+  description = "Professional Starch Processing Solution Provider"
+  accentColor = "#FF5F00"
+  email = "info@bwwengineering.com"
+  phone = "+86 123 4567 8900"
+  whatsapp = "+86 123 4567 8900"
+  address = "123 Engineering Road, City, Country"
+  youtube = "https://www.youtube.com/@BWWENGINEERING"
+  facebook = "https://www.facebook.com/Starch.engineering/"

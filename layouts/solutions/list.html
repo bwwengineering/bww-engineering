@@ -1,0 +1,25 @@
+{{ define "main" }}
+<section class="flex-grow bg-gray-50 py-16">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-secondary">Our Solutions</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+{{ $solutions := slice "solution-cassava" "solution-potato" "solution-sweet-potato" "solution-eco" "solution-upgrade" "solution-spare-parts" }}
+{{ range $solutions }}
+  {{ with $.Site.GetPage (print "/solutions/" .) }}
+            <a href="{{ .RelPermalink }}" class="block bg-white p-6 rounded-lg shadow-md hover:shadow-xl transition transform hover:-translate-y-1 border-l-4 border-accent group">
+                <div class="text-accent mb-4 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 9l7.2-7.2c1.2-1.2 3.6-1.2 4.8 0l7.2 7.2m-19 6l7.2 7.2c1.2 1.2 3.6 1.2 4.8 0l7.2-7.2" />
+                        <circle cx="9.6" cy="9.6" r="1.6" /><circle cx="14.4" cy="14.4" r="1.6" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-2 text-accent transition-colors">{{ .Title }}</h3>
+                {{ with .Description }}<p class="text-gray-600">{{ . }}</p>{{ end }}
+                <span class="inline-block mt-4 text-accent font-semibold transition-colors">Learn More &rarr;</span>
+            </a>
+  {{ end }}
+{{ end }}
+        </div>
+    </div>
+</section>
+{{ end }}

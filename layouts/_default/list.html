@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="flex-grow bg-gray-50 py-16">
+    <div class="container mx-auto px-4">
+        {{ if .Content }}
+        {{ .Content }}
+        {{ else }}
+        <h1 class="text-3xl md:text-4xl font-bold text-center mb-12 text-secondary">{{ .Title }}</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {{ range .Pages.ByTitle }}
+            <a href="{{ .RelPermalink }}" class="bg-white rounded-xl p-6 shadow hover:shadow-lg transition border border-gray-200/60 group">
+                <h3 class="text-lg font-bold text-bww-charcoal mb-2 group-hover:text-accent transition">{{ .Title }}</h3>
+                {{ with .Description }}<p class="text-secondary text-sm">{{ . }}</p>{{ end }}
+            </a>
+            {{ end }}
+        </div>
+        {{ end }}
+    </div>
+</section>
+{{ end }}

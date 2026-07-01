@@ -1,0 +1,78 @@
+{{ define "main" }}
+<section class="flex-grow bg-gray-50 py-16">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-secondary">
+            Company News &amp; Insights
+        </h2>
+        {{ $news_pages := (where .Site.RegularPages "Section" "news").ByDate.Reverse }}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
+            {{ range first 1 $news_pages }}
+            <div class="lg:col-span-7 bg-white rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden flex flex-col justify-between border border-gray-200/60 group">
+                <div>
+                    <div class="relative overflow-hidden h-96 bg-gray-100">
+                        <img src="{{ .Params.image }}" alt="{{ .Title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-accent text-white text-xs font-bold px-3 py-1.5 rounded uppercase tracking-wider">Latest News</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="text-xs text-accent font-semibold uppercase tracking-wider">{{ .Params.category }}</span>
+                            <span class="text-xs text-gray-300">|</span>
+                            <span class="text-xs text-gray-500">{{ .Date.Format "January 2, 2006" }}</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-bww-charcoal mb-4 group-hover:text-accent transition duration-300">{{ .Title }}</h3>
+                        <p class="text-secondary text-base leading-relaxed">{{ .Description }}</p>
+                    </div>
+                </div>
+                <div class="px-8 pb-8 pt-2">
+                    <a href="{{ .RelPermalink }}" class="inline-flex items-center gap-2 text-accent font-bold hover:underline">
+                        Read Full Details <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            {{ end }}
+            <div class="lg:col-span-5 flex flex-col gap-6 h-full">
+                {{ range first 3 (after 1 $news_pages) }}
+                <a href="{{ .RelPermalink }}" class="bg-white rounded-xl p-4 shadow-sm hover:shadow-md border border-gray-200/60 transition duration-300 flex gap-4 group flex-1">
+                    <div class="w-28 h-28 md:w-32 md:h-32 rounded-lg overflow-hidden flex-shrink-0 relative bg-gray-100">
+                        <img src="{{ .Params.image }}" alt="{{ .Title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="flex flex-col justify-between py-1 flex-grow">
+                        <div>
+                            <span class="text-[10px] text-accent font-bold uppercase tracking-wider block mb-1">{{ .Params.category }}</span>
+                            <h4 class="text-base font-bold text-bww-charcoal mb-1 line-clamp-2 group-hover:text-accent transition duration-300">{{ .Title }}</h4>
+                            <p class="text-secondary text-xs line-clamp-2 leading-relaxed">{{ .Description }}</p>
+                        </div>
+                        <span class="text-[11px] text-gray-400 mt-2">{{ .Date.Format "January 2, 2006" }}</span>
+                    </div>
+                </a>
+                {{ end }}
+            </div>
+        </div>
+        {{ if gt (len $news_pages) 4 }}
+        <div class="border-t border-gray-300 pt-12">
+            <h3 class="text-2xl font-bold mb-8 text-bww-charcoal">Previous News &amp; Archive</h3>
+            <div class="flex flex-col gap-6">
+                {{ range after 4 $news_pages }}
+                <a href="{{ .RelPermalink }}" class="bg-white rounded-xl p-5 shadow-sm hover:shadow-md border border-gray-200/50 transition duration-300 flex flex-col md:flex-row gap-6 group">
+                    <div class="w-full md:w-48 h-32 rounded-lg overflow-hidden flex-shrink-0 relative bg-gray-100">
+                        <img src="{{ .Params.image }}" alt="{{ .Title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="flex flex-col justify-between flex-grow py-1">
+                        <div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-[10px] text-accent font-bold uppercase tracking-wider">{{ .Params.category }}</span>
+                                <span class="text-xs text-gray-300">|</span>
+                                <span class="text-xs text-gray-400">{{ .Date.Format "January 2, 2006" }}</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-bww-charcoal mb-2 group-hover:text-accent transition duration-300">{{ .Title }}</h4>
+                            <p class="text-secondary text-sm leading-relaxed">{{ .Description }}</p>
+                        </div>
+                    </div>
+                </a>
+                {{ end }}
+            </div>
+        </div>
+        {{ end }}
+    </div>
+</section>
+{{ end }}
