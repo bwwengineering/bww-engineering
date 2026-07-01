@@ -1,4 +1,4 @@
-baseURL = "https://bww-engineering.com/"
+baseURL = "https://bwwengineering.github.io/bww-engineering/"
 title = "BWW Engineering"
 locale = "en"
 
@@ -55,3 +55,4 @@ disableKinds = ['taxonomy', 'term', 'RSS']
   address = "123 Engineering Road, City, Country"
   youtube = "https://www.youtube.com/@BWWENGINEERING"
   facebook = "https://www.facebook.com/Starch.engineering/"
+
